@@ -33,9 +33,9 @@ spec:
       enabled: true
   resources:
     limits:
-      memory: 500Mi
+      memory: 1024Mi
     requests:
-      memory: 300Mi
+      memory: 512Mi
       cpu: 10m
   accessPolicy:
     inbound:
