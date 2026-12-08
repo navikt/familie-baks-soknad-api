@@ -20,7 +20,7 @@
         <changelist>-SNAPSHOT</changelist>
         <jvmTarget>25</jvmTarget>
         <java.version>25</java.version>
-        <kontrakter.version>4.0_20261127113057_46c44cb</kontrakter.version>
+        <kontrakter.version>4.0_20261207144832_0b9dfa8</kontrakter.version>
         <felles.version>4.20261127164752_2baa611</felles.version>
         <mockk.version>1.14.12</mockk.version>
         <nav.security.version>6.0.7</nav.security.version>
