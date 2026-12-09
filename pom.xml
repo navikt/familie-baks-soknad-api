@@ -22,7 +22,7 @@
         <java.version>25</java.version>
         <kontrakter.version>4.0_20261207144832_0b9dfa8</kontrakter.version>
         <felles.version>4.20261204101615_9511bdb</felles.version>
-        <mockk.version>1.14.12</mockk.version>
+        <mockk.version>1.14.13</mockk.version>
         <nav.security.version>6.0.7</nav.security.version>
         <start-class>no.nav.familie.baks.soknad.api.LauncherKt</start-class>
         <kotlin.version>2.4.21</kotlin.version> <!-- Ved bumping sjekk støtte i CodeQL -->
