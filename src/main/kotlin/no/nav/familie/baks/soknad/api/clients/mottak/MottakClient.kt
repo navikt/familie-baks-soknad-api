@@ -22,8 +22,8 @@ import no.nav.familie.kontrakter.ks.søknad.v6.KontantstøtteSøknad as Kontants
 
 @Component
 class MottakClient(
-    @Value("\${FAMILIE_BAKS_MOTTAK_URL}") private val mottakBaseUrl: String,
-    @Qualifier("mottakTokenXRestClient") private val restClient: RestClient
+    @param:Value("\${FAMILIE_BAKS_MOTTAK_URL}") private val mottakBaseUrl: String,
+    @param:Qualifier("mottakTokenXRestClient") private val restClient: RestClient
 ) {
     fun ping() {
         val pingUri = URI.create("$mottakBaseUrl/api/soknad")

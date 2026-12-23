@@ -10,8 +10,8 @@ import java.net.URI
 
 @Component
 class KodeverkClient(
-    @Value("\${KODEVERK_URL}") private val kodeverkBaseUrl: String,
-    @Qualifier("kodeverkRestClient") private val restClient: RestClient
+    @param:Value("\${KODEVERK_URL}") private val kodeverkBaseUrl: String,
+    @param:Qualifier("kodeverkRestClient") private val restClient: RestClient
 ) {
     private val kodeverkUri: URI = URI.create(kodeverkBaseUrl)
 

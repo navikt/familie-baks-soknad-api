@@ -10,8 +10,8 @@ import java.net.URI
 
 @Component
 class KontoregisterClient(
-    @Value("\${KONTOREGISTER_URL}") private val kontoregisterBaseUrl: String,
-    @Qualifier("kontoregisterTokenXRestClient") private val restClient: RestClient
+    @param:Value("\${KONTOREGISTER_URL}") private val kontoregisterBaseUrl: String,
+    @param:Qualifier("kontoregisterTokenXRestClient") private val restClient: RestClient
 ) {
     fun hentKontonummer(kontohaver: String): KontoregisterResponseDto {
         val uri = URI.create("$kontoregisterBaseUrl/hent-aktiv-konto")
