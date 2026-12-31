@@ -116,7 +116,7 @@ class ClientMocks {
                                 folkeregisteridentifikator =
                                     listOf(
                                         PdlFolkeregisteridentifikator(
-                                            identifikasjonsnummer = "23058518298"
+                                            identifikasjonsnummer = "23458546096"
                                         )
                                     )
                             )
@@ -244,7 +244,7 @@ class ClientMocks {
                                 doedsfall = emptyList(),
                                 folkeregisteridentifikator =
                                     listOf(
-                                        PdlFolkeregisteridentifikator(identifikasjonsnummer = "31051575728")
+                                        PdlFolkeregisteridentifikator(identifikasjonsnummer = "31451586729")
                                     )
                             )
                     ),

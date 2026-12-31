@@ -73,7 +73,7 @@ class PersonopplysningerServiceTest {
 
         assertEquals(1, person.barn.size)
         assertEquals("ENGASJERT FYR", person.barn.first().navn)
-        assertEquals("23058518298", person.barn.first().ident)
+        assertEquals("23458546096", person.barn.first().ident)
     }
 
     @Test
@@ -89,7 +89,7 @@ class PersonopplysningerServiceTest {
         every { pdlClient.hentPerson(any(), Ytelse.BARNETRYGD) } returns pdlMockFor("pdlPersonMedRelasjonerIngenBarn")
         every { kodeverkClient.hentPostnummer() } returns kodeverkMockFor("kodeverkPostnummerRespons")
         val person = personopplysningerService.hentPersoninfo("1", Ytelse.BARNETRYGD)
-        assertEquals("23058518298", person.ident)
+        assertEquals("23458546096", person.ident)
     }
 
     @Test
@@ -174,7 +174,7 @@ class PersonopplysningerServiceTest {
         every { pdlClient.hentPerson(any(), Ytelse.BARNETRYGD) } returns pdlMockFor("pdlPersonMedFlereRelasjoner")
         every { barnePdlClient.hentPerson("12345678910", Ytelse.BARNETRYGD) } returns pdlMockFor("pdlBarnErDoed")
         every { kodeverkClient.hentPostnummer() } returns kodeverkMockFor("kodeverkPostnummerRespons")
-        val person = personopplysningerService.hentPersoninfo("23058518298", Ytelse.BARNETRYGD)
+        val person = personopplysningerService.hentPersoninfo("23458546096", Ytelse.BARNETRYGD)
         assertTrue(person.barn.isEmpty())
         verify(exactly = 1) { barnePdlClient.hentPerson(any(), Ytelse.BARNETRYGD) }
     }
@@ -184,7 +184,7 @@ class PersonopplysningerServiceTest {
         every { pdlClient.hentPerson(any(), Ytelse.BARNETRYGD) } returns pdlMockFor("pdlPersonMedFlereRelasjoner")
         every { barnePdlClient.hentPerson("12345678910", Ytelse.BARNETRYGD) } returns pdlMockFor("pdlBarnErOverAtten")
         every { kodeverkClient.hentPostnummer() } returns kodeverkMockFor("kodeverkPostnummerRespons")
-        val person = personopplysningerService.hentPersoninfo("23058518298", Ytelse.BARNETRYGD)
+        val person = personopplysningerService.hentPersoninfo("23458546096", Ytelse.BARNETRYGD)
         assertTrue(person.barn.isEmpty())
         verify(exactly = 1) { barnePdlClient.hentPerson(any(), Ytelse.BARNETRYGD) }
     }
@@ -380,51 +380,51 @@ class PersonopplysningerServiceTest {
 
     @Test
     fun `hentPerson skal ikke returnere barn som er 2 år og 6 mnd`() {
-        every { barnePdlClient.hentPerson("23042018298", Ytelse.KONTANTSTOTTE) } returns
+        every { barnePdlClient.hentPerson("23442069891", Ytelse.KONTANTSTOTTE) } returns
             lagPdlHentPersonRespons(
-                "23042018298",
+                "23442069891",
                 LocalDate.now(clock).minusYears(2).minusMonths(6)
             )
-        every { pdlClient.hentPerson("23058518298", Ytelse.KONTANTSTOTTE) } returns
+        every { pdlClient.hentPerson("23458546096", Ytelse.KONTANTSTOTTE) } returns
             lagPdlHentPersonRespons(
-                "23058518298",
+                "23458546096",
                 LocalDate.of(1985, 5, 23),
                 listOf(
                     PdlFamilierelasjon(
-                        "23042018298",
+                        "23442069891",
                         FAMILIERELASJONSROLLE.BARN
                     )
                 )
             )
         every { kodeverkClient.hentPostnummer() } returns kodeverkMockFor("kodeverkPostnummerRespons")
-        val person = personopplysningerService.hentPersoninfo("23058518298", Ytelse.KONTANTSTOTTE)
+        val person = personopplysningerService.hentPersoninfo("23458546096", Ytelse.KONTANTSTOTTE)
         assertEquals(person.barn.size, 0)
     }
 
     @Test
     fun `hentPerson skal returnere barn som er 1 dag mindre enn 2 år og 6 mnd`() {
-        every { barnePdlClient.hentPerson("23042018298", Ytelse.KONTANTSTOTTE) } returns
+        every { barnePdlClient.hentPerson("23442069891", Ytelse.KONTANTSTOTTE) } returns
             lagPdlHentPersonRespons(
-                "23042018298",
+                "23442069891",
                 LocalDate
                     .now(clock)
                     .minusYears(2)
                     .minusMonths(6)
                     .plusDays(1)
             )
-        every { pdlClient.hentPerson("23058518298", Ytelse.KONTANTSTOTTE) } returns
+        every { pdlClient.hentPerson("23458546096", Ytelse.KONTANTSTOTTE) } returns
             lagPdlHentPersonRespons(
-                "23058518298",
+                "23458546096",
                 LocalDate.of(1985, 5, 23),
                 listOf(
                     PdlFamilierelasjon(
-                        "23042018298",
+                        "23442069891",
                         FAMILIERELASJONSROLLE.BARN
                     )
                 )
             )
         every { kodeverkClient.hentPostnummer() } returns kodeverkMockFor("kodeverkPostnummerRespons")
-        val person = personopplysningerService.hentPersoninfo("23058518298", Ytelse.KONTANTSTOTTE)
+        val person = personopplysningerService.hentPersoninfo("23458546096", Ytelse.KONTANTSTOTTE)
         assertEquals(1, person.barn.size)
     }
 
