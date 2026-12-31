@@ -19,7 +19,7 @@ class PdlGraphqlTest {
     fun testDeserialization() {
         val resp = mapper.readValue(File(getFile("pdl/pdlPersonMedFlereRelasjoner.json")), PdlHentPersonResponse::class.java)
         assertEquals(
-            "23058518298",
+            "23458546096",
             resp.data.person
                 ?.folkeregisteridentifikator
                 ?.firstOrNull()
